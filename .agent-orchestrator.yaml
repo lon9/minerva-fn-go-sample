@@ -1,0 +1,11 @@
+# How agent-orchestrator checks a change to this repository before it opens a pull request.
+checks:
+  - name: go
+    run: ./scripts/check.sh go
+    paths: ["*.go", go.mod, go.sum]
+    timeout: 5m
+  - name: docs
+    run: ./scripts/check.sh docs
+protectedPaths:
+  - scripts
+testPaths: ["**/*_test.go"]
