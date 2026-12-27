@@ -11,4 +11,7 @@ func init() {
 	functions.HTTP("Hello", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "hello from go")
 	})
+	functions.HTTP("Version", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintln(w, "v1")
+	})
 }
