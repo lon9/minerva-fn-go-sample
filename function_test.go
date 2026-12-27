@@ -17,3 +17,15 @@ func TestPing2(t *testing.T) {
 		t.Errorf("body = %q, want %q", got, want)
 	}
 }
+
+func TestLater(t *testing.T) {
+	w := httptest.NewRecorder()
+	later(w, httptest.NewRequest(http.MethodGet, "/", nil))
+
+	if w.Code != http.StatusOK {
+		t.Errorf("status = %d, want %d", w.Code, http.StatusOK)
+	}
+	if got, want := w.Body.String(), "later\n"; got != want {
+		t.Errorf("body = %q, want %q", got, want)
+	}
+}
