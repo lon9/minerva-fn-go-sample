@@ -1,5 +1,4 @@
 # How agent-orchestrator checks a change to this repository before it opens a pull request.
-merge: auto
 checks:
   - name: go
     run: ./scripts/check.sh go
