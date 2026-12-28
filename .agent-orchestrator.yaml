@@ -9,6 +9,3 @@ checks:
 protectedPaths:
   - scripts
 testPaths: ["**/*_test.go"]
-# Trial of splitting a large task: removed after it.
-triage: true
-merge: auto
