@@ -21,3 +21,6 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go test ./...
+      # Temporary, for trying the revert of agent-orchestrator: fails on main only.
+      - if: github.event_name == 'push'
+        run: test ! -e break-main.txt
